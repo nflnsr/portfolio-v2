@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <div className="h-[calc(100vh-var(--header-height))] text-white">
       <LayoutDecoration />
-      <main className="mx-auto flex min-h-[calc(100vh-var(--header-height))] w-full max-w-6xl items-center justify-center xl:border-x border-x-black bg-white opacity-[99.99%] dark:border-x-white dark:bg-neutral-950">
+      <main className="mx-auto flex min-h-[calc(100vh-var(--header-height))] w-full max-w-6xl items-center justify-center border-x-black bg-white opacity-[99.99%] xl:border-x dark:border-x-white dark:bg-neutral-950">
         <ClickSpark
           sparkColor="#ffffff"
           sparkSize={10}
@@ -50,6 +50,9 @@ export default function Home() {
             />
           </div>
         </ClickSpark>
+        <footer className="text-black absolute dark:text-white bottom-1 text-xs font-semibold">
+          <span>Copyright © 2026 ∙ Naufal Nasrullah</span>
+        </footer>
       </main>
     </div>
   );
