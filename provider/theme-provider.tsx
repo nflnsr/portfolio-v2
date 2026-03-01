@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useState, useEffect } from "react";
+import Cookies from "js-cookie";
 
 export type Theme = "light" | "dark";
 
@@ -13,18 +14,13 @@ export const ThemeContext = createContext<ThemeContextValue | undefined>(
   undefined,
 );
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const localTheme: Theme | null =
-    typeof window !== "undefined"
-      ? (localStorage.getItem("theme") as Theme)
-      : null;
-
-  const [theme, setTheme] = useState<Theme>(localTheme || "dark");
+export function ThemeProvider({ initTheme, children }: { initTheme: Theme; children: React.ReactNode }) {
+  const [theme, setTheme] = useState<Theme>(initTheme || "dark");
 
   useEffect(() => {
     const html = document.documentElement;
     html.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
+    Cookies.set("theme", theme);
   }, [theme]);
 
   return (
